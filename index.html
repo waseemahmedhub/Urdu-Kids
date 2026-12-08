@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="utf-8">
+<title>اردو سیکھیں – Urdu Kids Games</title>
+<meta name="claude:search" content="An all-in-one Urdu learning games hub for Pakistani kids: the full Urdu alphabet from alif to yay with sound, letter match, picture quiz, finger tracing, and a true/false game on basic Islamic knowledge. Works on phones. Similar to Urdu qaida apps.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap">
+<style>
+:root{--bg:#e9f8ee;--ink:#12352a;--card:#1f9d6b;--face:#fff;--ok:#7ed957;--bad:#ff6b6b;--btn:#ff9f1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f241b;--ink:#e9f8ee;--card:#167a54;--face:#1b3a2d}}
+:root[data-theme="dark"]{--bg:#0f241b;--ink:#e9f8ee;--card:#167a54;--face:#1b3a2d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Segoe UI",Arial,sans-serif;text-align:center;min-height:100vh}
+h1{margin:10px 8px 0;font-size:1.4rem;line-height:2}
+button{font:inherit;font-weight:bold;border:0;border-radius:14px;padding:4px 14px;background:var(--btn);color:#fff;cursor:pointer;line-height:1.9}
+#tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px}
+#tabs button{font-size:.95rem;background:var(--card)}
+#tabs button.on{background:var(--btn);outline:2px solid var(--ink)}
+.sec{display:none;max-width:460px;margin:8px auto;padding:0 12px}
+#st{font-family:Arial,sans-serif;margin:4px;min-height:1.4em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.g6{grid-template-columns:repeat(6,1fr);gap:6px}
+.lt{background:var(--face);color:var(--ink);font-size:1.7rem;padding:0;line-height:2;border:2px solid var(--card)}
+.card{aspect-ratio:1;background:var(--card);padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2rem;border-radius:16px}
+.card .f{display:none;flex-direction:column;align-items:center}
+.card.up{background:var(--face);color:var(--ink);border:3px solid var(--card)}
+.card.up .f{display:flex}.card.up .b{display:none}
+.card.done{background:#eaffdf;color:#12352a;border-color:var(--ok)}
+.big{font-size:clamp(2.4rem,13vw,3.6rem);line-height:1.6}
+.pic{font-size:clamp(1.8rem,9vw,2.4rem);line-height:1.2}
+.wd{font-size:.95rem;line-height:1.8}
+.box{background:var(--face);border-radius:20px;padding:12px;margin:10px 0}
+.box .pic{font-size:4.5rem}.box .wd{font-size:1.5rem}
+.opt{background:var(--card);font-size:2.4rem;padding:0;line-height:1.8;border-radius:16px}
+.ok{background:var(--ok)!important;color:#12352a}.bad{background:var(--bad)!important}
+#tw{position:relative;width:min(100%,320px);aspect-ratio:1;margin:8px auto;background:var(--face);border-radius:20px;border:3px solid var(--card)}
+#tg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(62vw,200px);opacity:.15;pointer-events:none;line-height:1}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.chip{display:inline-block;background:var(--face);border:2px solid var(--card);border-radius:12px;padding:0 10px;margin:3px;line-height:2}
+.tfq{font-size:1.5rem;line-height:2.2}
+.en{font-family:Arial,sans-serif;font-size:.85rem;opacity:.75}
+#win{display:none;margin:10px auto;max-width:360px;padding:14px;border-radius:18px;background:var(--face);font-size:1.2rem}
+#stars{font-size:2.2rem}
+</style>
+</head>
+<body>
+<h1>🌙 اردو سیکھیں</h1>
+<div id="tabs"></div>
+<div id="st"></div>
+
+<div class="sec" id="s0"><div class="box" id="det"><div class="wd">کسی حرف کو دبائیں</div></div><div class="grid g6" id="lg"></div></div>
+<div class="sec" id="s1"><div class="grid" id="bd"></div></div>
+<div class="sec" id="s2"><div class="box" id="q"></div><div class="grid" id="op"></div></div>
+<div class="sec" id="s3"><div id="tw"><div id="tg"></div><canvas id="cv" width="320" height="320"></canvas></div>
+  <button id="pv">◀</button> <button id="cl">صاف کریں</button> <button id="nx">▶</button></div>
+<div class="sec" id="s4"><div class="box"><div class="wd">اسلام کے پانچ ارکان</div>
+  <span class="chip">کلمہ</span><span class="chip">نماز</span><span class="chip">روزہ</span><span class="chip">زکوٰۃ</span><span class="chip">حج</span></div>
+  <div class="box"><div class="tfq" id="tq"></div><div class="en" id="te"></div></div>
+  <button id="yes" style="background:var(--card)">صحیح ✓</button> <button id="no" style="background:#c0392b">غلط ✗</button></div>
+
+<div id="win"><div id="stars"></div><div id="msg"></div><button id="again">دوبارہ کھیلیں</button></div>
+
+<script>
+const L="ا ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ہ ھ ء ی ے".split(" ");
+const W={"ا":["اونٹ","🐪"],"ب":["بکری","🐐"],"پ":["پھول","🌸"],"ت":["تتلی","🦋"],"ٹ":["ٹوپی","🧢"],"ج":["جہاز","✈️"],"چ":["چاند","🌙"],"خ":["خرگوش","🐰"],"د":["دل","❤️"],"ڈ":["ڈھول","🥁"],"ر":["رات","🌃"],"ز":["زرافہ","🦒"],"س":["سیب","🍎"],"ش":["شیر","🦁"],"ص":["صابن","🧼"],"ط":["طوطا","🦜"],"ع":["عینک","👓"],"غ":["غبارہ","🎈"],"ف":["فٹ بال","⚽"],"ق":["قلم","🖊️"],"ک":["کتاب","📖"],"گ":["گھوڑا","🐴"],"ل":["لیموں","🍋"],"م":["مچھلی","🐟"],"ن":["ناشپاتی","🍐"],"و":["وہیل","🐳"],"ہ":["ہاتھی","🐘"]};
+const K=Object.keys(W);
+const TF=[["اللہ ایک ہے۔","Allah is One.",1],["اسلام کے پانچ ارکان ہیں۔","Islam has five pillars.",1],["دن میں تین نمازیں فرض ہیں۔","Three prayers a day are obligatory.",0],["رمضان روزوں کا مہینہ ہے۔","Ramadan is the month of fasting.",1],["قرآن پاک نبی کریم ﷺ پر نازل ہوا۔","The Quran was revealed to Prophet Muhammad ﷺ.",1],["خانہ کعبہ مدینہ میں ہے۔","The Kaaba is in Madinah.",0],["کھانے سے پہلے بسم اللہ پڑھتے ہیں۔","We say Bismillah before eating.",1],["عید الفطر رمضان کے بعد آتی ہے۔","Eid-ul-Fitr comes after Ramadan.",1],["زکوٰۃ نماز کو کہتے ہیں۔","Zakat means prayer.",0],["نبی کریم ﷺ مدینہ میں پیدا ہوئے۔","The Prophet ﷺ was born in Madinah.",0]];
+const $=i=>document.getElementById(i);
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="ur-PK";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const NAMES=["سیکھیں","جوڑیاں","کون سا حرف؟","لکھیں","اسلام"];
+let cur=0,lock=false;
+const INIT=[learn,match,quiz,trace,tf];
+NAMES.forEach((n,i)=>{const b=document.createElement("button");b.id="b"+i;b.textContent=n;b.onclick=()=>go(i);$("tabs").appendChild(b)});
+function go(i){cur=i;for(let k=0;k<5;k++){$("s"+k).style.display=k===i?"block":"none";$("b"+k).className=k===i?"on":""}$("win").style.display="none";INIT[i]()}
+function finish(s,t){$("stars").textContent="⭐".repeat(s)+"☆".repeat(3-s);$("msg").textContent=t;$("win").style.display="block"}
+$("again").onclick=()=>go(cur);
+// Learn
+function learn(){$("st").textContent="38 حروف";if($("lg").children.length)return;
+  L.forEach(c=>{const b=document.createElement("button");b.className="lt";b.textContent=c;
+    b.onclick=()=>{say(c);const w=W[c];$("det").innerHTML='<div class="big">'+c+'</div>'+(w?'<div class="pic">'+w[1]+'</div><div class="wd">'+w[0]+'</div>':'');if(w)setTimeout(()=>say(w[0]),700)};
+    $("lg").appendChild(b)})}
+// Match
+let first=null,mv=0,fd=0;
+function match(){first=null;lock=false;mv=0;fd=0;mst();const set=sh(K.slice()).slice(0,6);
+  const cs=sh(set.flatMap(k=>[{k,h:'<div class="big">'+k+'</div>',s:k},{k,h:'<div class="pic">'+W[k][1]+'</div><div class="wd">'+W[k][0]+'</div>',s:W[k][0]}]));
+  $("bd").innerHTML="";cs.forEach(c=>{const e=document.createElement("button");e.className="card";e.innerHTML='<span class="b">؟</span><span class="f">'+c.h+'</span>';e.dataset.k=c.k;e.onclick=()=>flip(e,c.s);$("bd").appendChild(e)})}
+function mst(){$("st").textContent="Moves "+mv+"  ·  Pairs "+fd+"/6"}
+function flip(c,s){if(lock||c.classList.contains("up"))return;c.classList.add("up");say(s);if(!first){first=c;return}
+  mv++;if(first.dataset.k===c.dataset.k){first.classList.add("done");c.classList.add("done");first=null;fd++;if(fd===6)setTimeout(()=>finish(mv<=8?3:mv<=12?2:1,"شاباش! "+mv),600)}
+  else{lock=true;const a=first;first=null;setTimeout(()=>{a.classList.remove("up");c.classList.remove("up");lock=false},900)}mst()}
+// Quiz
+let qs=[],qi=0,sc=0;
+function quiz(){qs=sh(K.slice()).slice(0,10);qi=0;sc=0;ask()}
+function ask(){if(qi>=10)return finish(sc>=9?3:sc>=6?2:1,"شاباش! "+sc+" / 10");lock=false;$("st").textContent="Score "+sc+"  ·  "+(qi+1)+"/10";
+  const d=qs[qi];$("q").innerHTML='<div class="pic">'+W[d][1]+'</div><div class="wd">'+W[d][0]+'</div>';
+  const o=sh([d].concat(sh(K.filter(x=>x!==d)).slice(0,2)));$("op").innerHTML="";
+  o.forEach(x=>{const b=document.createElement("button");b.className="opt";b.textContent=x;b.onclick=()=>{if(lock)return;lock=true;
+    if(x===d){b.classList.add("ok");sc++}else{b.classList.add("bad");[...$("op").children].forEach(k=>{if(k.textContent===d)k.classList.add("ok")})}
+    say(W[d][0]);qi++;setTimeout(ask,1100)};$("op").appendChild(b)})}
+// Trace
+let ti=0,dr=false;const cv=$("cv"),cx=cv.getContext("2d");
+cx.lineWidth=14;cx.lineCap="round";cx.lineJoin="round";cx.strokeStyle="#e4572e";
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+cv.onpointerdown=e=>{dr=true;const[p,q]=pt(e);cx.beginPath();cx.moveTo(p,q);cx.lineTo(p+.1,q);cx.stroke();cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!dr)return;const[p,q]=pt(e);cx.lineTo(p,q);cx.stroke()};
+cv.onpointerup=cv.onpointercancel=()=>{dr=false};
+function trace(){shw()}
+function shw(){cx.clearRect(0,0,cv.width,cv.height);$("tg").textContent=L[ti];$("st").textContent=(ti+1)+" / "+L.length;say(L[ti])}
+$("nx").onclick=()=>{ti=(ti+1)%L.length;shw()};$("pv").onclick=()=>{ti=(ti+L.length-1)%L.length;shw()};$("cl").onclick=()=>cx.clearRect(0,0,cv.width,cv.height);
+// Islam true/false
+let ts=[],tn=0,tc=0;
+function tf(){ts=sh(TF.slice());tn=0;tc=0;nq()}
+function nq(){if(tn>=ts.length)return finish(tc>=9?3:tc>=6?2:1,"شاباش! "+tc+" / "+ts.length);lock=false;$("st").textContent="Score "+tc+"  ·  "+(tn+1)+"/"+ts.length;$("tq").textContent=ts[tn][0];$("te").textContent=ts[tn][1];$("tq").style.color=""}
+function ans(v){if(lock)return;lock=true;const r=ts[tn][2]===v;if(r)tc++;$("tq").style.color=r?"#1b8a3a":"#c0392b";$("te").textContent=(r?"✓ ":"✗ ")+ts[tn][1];tn++;setTimeout(nq,1300)}
+$("yes").onclick=()=>ans(1);$("no").onclick=()=>ans(0);
+go(0);
+</script>
+</body>
+</html>
